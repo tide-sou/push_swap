@@ -6,13 +6,13 @@
 /*   By: matduart <matduart@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 18:04:55 by matduart          #+#    #+#             */
-/*   Updated: 2026/11/27 21:49:33 by matduart         ###   ########.fr       */
+/*   Updated: 2026/11/27 21:57:53 by matduart         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	swap(t_stack **stack)
+static void	swap(t_stack **stack)
 {
 	t_stack	*first;
 	t_stack	*second;
