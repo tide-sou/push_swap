@@ -6,7 +6,7 @@
 /*   By: matduart <matduart@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 21:58:26 by matduart          #+#    #+#             */
-/*   Updated: 2026/11/27 22:04:26 by matduart         ###   ########.fr       */
+/*   Updated: 2026/11/27 22:11:15 by matduart         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,15 @@
 
 static void	push(t_stack **to_take, t_stack **to_push)
 {
-	t_stack *top1;
-	t_stack *top2;
+	t_stack *take;
+	t_stack *take_next;
+	t_stack *top_push;
 
-	top1 = *to_take;
-	top2 = *to_push;
-	
+	take = *to_take;
+	take_next = (*to_take)->next;
+	top_push = *to_push;
+	take->next = top_push;
+	top_push->prev = take;
 }
 
 void	pa(t_stack **b, t_stack **a)
