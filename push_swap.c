@@ -6,11 +6,10 @@
 /*   By: matduart <matduart@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 18:35:08 by matduart          #+#    #+#             */
-/*   Updated: 2026/11/27 18:36:44 by matduart         ###   ########.fr       */
+/*   Updated: 2026/11/28 16:51:36 by matduart         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 //main function
 
 #include "push_swap.h"
-
