@@ -6,7 +6,7 @@
 /*   By: matduart <matduart@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:50:16 by matduart          #+#    #+#             */
-/*   Updated: 2026/11/28 16:51:12 by matduart         ###   ########.fr       */
+/*   Updated: 2026/11/28 17:51:09 by matduart         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,17 @@ typedef struct s_stack
 	long			content;
 	struct s_stack	*next;
 }					t_stack;
-//para ficar ordenado pensa que o primeiro node tem de ser o mais pequeno
+
+t_stack	*last_node(t_stack **stack);
+void	next_is_head(t_stack **to_take);
+void	swap(t_stack **stack);
 
 void	sa(t_stack **a);
 void	sb(t_stack **b);
 void	ss(t_stack **a, t_stack **b);
 void	pa(t_stack **b, t_stack **a);
 void	pb(t_stack **a, t_stack **b);
+void	ra(t_stack **a);
+void	rb(t_stack **b);
 
 #endif

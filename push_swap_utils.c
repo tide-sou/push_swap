@@ -6,8 +6,29 @@
 /*   By: matduart <matduart@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 18:45:30 by matduart          #+#    #+#             */
-/*   Updated: 2026/11/28 16:51:42 by matduart         ###   ########.fr       */
+/*   Updated: 2026/11/28 17:50:38 by matduart         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+t_stack	*last_node(t_stack **stack)
+{
+	t_stack	*lastnode;
+
+	lastnode = *stack;
+	while (lastnode->next)
+	{
+		lastnode = lastnode->next;
+	}
+	return (lastnode);
+}
+
+void	next_is_head(t_stack **to_take)
+{
+	t_stack	*take_next;
+
+	take_next = (*to_take)->next;
+	take_next->prev = NULL;
+	*to_take = take_next;
+}
