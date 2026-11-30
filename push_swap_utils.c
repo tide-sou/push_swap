@@ -6,7 +6,7 @@
 /*   By: matduart <matduart@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 18:45:30 by matduart          #+#    #+#             */
-/*   Updated: 2026/11/28 17:50:38 by matduart         ###   ########.fr       */
+/*   Updated: 2026/11/30 18:03:41 by matduart         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,4 +31,21 @@ void	next_is_head(t_stack **to_take)
 	take_next = (*to_take)->next;
 	take_next->prev = NULL;
 	*to_take = take_next;
+}
+
+void	prevnext_is_null(t_stack *node)
+{
+	t_stack	*prev;
+
+	prev = node->prev;
+	prev->next = NULL;
+}
+
+void	action(char *action)
+{
+	long	i;
+
+	i = 0;
+	while (action[i])
+		write(1, &action[i], 1);
 }

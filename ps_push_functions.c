@@ -6,7 +6,7 @@
 /*   By: matduart <matduart@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 21:58:26 by matduart          #+#    #+#             */
-/*   Updated: 2026/11/28 17:50:14 by matduart         ###   ########.fr       */
+/*   Updated: 2026/11/30 18:14:06 by matduart         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,12 +35,14 @@ static void	push(t_stack **to_take, t_stack **to_push)
 	*to_push = take;
 }
 
-void	pa(t_stack **b, t_stack **a)
+char	*pa(t_stack **b, t_stack **a)
 {
 	push(b, a);
+	return ("pa");
 }
 
-void	pb(t_stack **a, t_stack **b)
+char	*pb(t_stack **a, t_stack **b)
 {
 	push(a, b);
+	return ("pb");
 }

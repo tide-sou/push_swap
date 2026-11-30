@@ -6,7 +6,7 @@
 /*   By: matduart <matduart@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:56:35 by matduart          #+#    #+#             */
-/*   Updated: 2026/11/28 17:50:00 by matduart         ###   ########.fr       */
+/*   Updated: 2026/11/30 18:14:48 by matduart         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,12 +34,21 @@ static void	rotate(t_stack **stack)
 	firstnode->next = NULL;
 }
 
-void	ra(t_stack **a)
+char	*ra(t_stack **a)
 {
 	rotate(a);
+	return ("ra");
 }
 
-void	rb(t_stack **b)
+char	*rb(t_stack **b)
 {
 	rotate(b);
+	return ("rb");
+}
+
+char	*rr(t_stack **a, t_stack **b)
+{
+	rotate(a);
+	rotate(b);
+	return ("rr");
 }

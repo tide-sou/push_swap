@@ -6,7 +6,7 @@
 /*   By: matduart <matduart@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 18:04:55 by matduart          #+#    #+#             */
-/*   Updated: 2026/11/28 17:37:52 by matduart         ###   ########.fr       */
+/*   Updated: 2026/11/30 18:15:47 by matduart         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,18 +34,21 @@ void	swap(t_stack **stack)
 	}
 }
 
-void	sa(t_stack **a)
+char	*sa(t_stack **a)
 {
 	swap(a);
+	return ("sa");
 }
 
-void	sb(t_stack **b)
+char	*sb(t_stack **b)
 {
 	swap(b);
+	return ("sb");
 }
 
-void	ss(t_stack **a, t_stack **b)
+char	*ss(t_stack **a, t_stack **b)
 {
 	swap(a);
 	swap(b);
+	return ("ss");
 }

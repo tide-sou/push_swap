@@ -6,7 +6,7 @@
 /*   By: matduart <matduart@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:50:16 by matduart          #+#    #+#             */
-/*   Updated: 2026/11/28 17:51:09 by matduart         ###   ########.fr       */
+/*   Updated: 2026/11/30 18:12:44 by matduart         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define PUSH_SWAP_H
 
 # include <stdlib.h>
+# include <unistd.h>
 
 typedef struct s_stack
 {
@@ -24,14 +25,19 @@ typedef struct s_stack
 
 t_stack	*last_node(t_stack **stack);
 void	next_is_head(t_stack **to_take);
+void	prevnext_is_null(t_stack *node);
 void	swap(t_stack **stack);
 
-void	sa(t_stack **a);
-void	sb(t_stack **b);
-void	ss(t_stack **a, t_stack **b);
-void	pa(t_stack **b, t_stack **a);
-void	pb(t_stack **a, t_stack **b);
-void	ra(t_stack **a);
-void	rb(t_stack **b);
+char	*sa(t_stack **a);
+char	*sb(t_stack **b);
+char	*ss(t_stack **a, t_stack **b);
+char	*pa(t_stack **b, t_stack **a);
+char	*pb(t_stack **a, t_stack **b);
+char	*ra(t_stack **a);
+char	*rb(t_stack **b);
+char	*rr(t_stack **a, t_stack **b);
+char	*rra(t_stack **a);
+char	*rrb(t_stack **b);
+char	*rrr(t_stack **a, t_stack **b);
 
 #endif
