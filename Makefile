@@ -8,7 +8,7 @@ SOURCE =
 
 OBJS: $(SOURCE:.c=.o)
 
-%.o: %.c libft.h
+%.o: %.c 
 	$(CC) $(CCFLAGS) -c $< -o $@
 
 all: $(NAME)
