@@ -6,7 +6,7 @@
 /*   By: matduart <matduart@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:57:08 by matduart          #+#    #+#             */
-/*   Updated: 2026/11/30 18:15:07 by matduart         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:13:51 by matduart         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ static void	rrotate(t_stack **stack)
 	if (firstnode->next == lastnode)
 	{
 		swap(stack);
-		return ; 
+		return ;
 	}
 	prevnext_is_null(lastnode);
 	lastnode->next = firstnode;

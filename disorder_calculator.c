@@ -6,20 +6,18 @@
 /*   By: matduart <matduart@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 17:18:38 by matduart          #+#    #+#             */
-/*   Updated: 2026/12/02 13:56:37 by matduart         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:15:42 by matduart         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-
 
 double	compute_disorder(t_stack **stack)
 {
 	double	mistakes;
 	double	total_pairs;
 	t_stack	*head;
-	t_stack *next;
+	t_stack	*next;
 
 	head = *stack;
 	if (head->next == NULL)
