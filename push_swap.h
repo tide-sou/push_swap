@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: matduart <matduart@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:50:16 by matduart          #+#    #+#             */
-/*   Updated: 2026/11/30 18:12:44 by matduart         ###   ########.fr       */
+/*   Updated: 2026/12/04 15:01:21 by mateus           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ t_stack	*last_node(t_stack **stack);
 void	next_is_head(t_stack **to_take);
 void	prevnext_is_null(t_stack *node);
 void	swap(t_stack **stack);
+double	compute_disorder(t_stack **stack);
 
 char	*sa(t_stack **a);
 char	*sb(t_stack **b);
