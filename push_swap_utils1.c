@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: matduart <matduart@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 18:45:30 by matduart          #+#    #+#             */
-/*   Updated: 2026/12/02 15:12:29 by matduart         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:42:54 by mateus           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,4 +48,26 @@ void	action(char *action)
 	i = 0;
 	while (action[i])
 		write(1, &action[i], 1);
+}
+
+int	test_dups(t_stack **stack)
+{
+	t_stack	*head;
+	t_stack	*next;
+
+	head = *stack;
+	if (head->next == NULL)
+		return (0);
+	while (head->next != NULL)
+	{
+		next = head->next;
+		while (next != NULL)
+		{
+			if (head->content == next->content)
+				return (1);
+			next = next->next;
+		}
+		head = head->next;
+	}
+	return (0);
 }

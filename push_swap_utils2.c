@@ -1,0 +1,32 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap_utils2.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/09 16:53:43 by mateus            #+#    #+#             */
+/*   Updated: 2026/12/09 17:04:34 by mateus           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+void	free_all(t_stack **stack)
+{
+	t_stack *next;
+	t_stack *node;
+
+	node = *stack;
+	if (!node->next)
+	{
+		free(node);
+		return ;
+	}
+	while (node)
+	{
+		next = node->next;
+		free(node);
+		node = next;
+	}
+}

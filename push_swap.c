@@ -3,17 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: matduart <matduart@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 18:35:08 by matduart          #+#    #+#             */
-/*   Updated: 2026/12/07 17:41:50 by matduart         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:06:11 by mateus           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 //main function
 
 #include "push_swap.h"
-#include <stdlib.h>
 
 long	ft_atoi(char *arg)
 {
@@ -61,15 +60,26 @@ t_stack *new_stack(char  **argv)
 {
 	int		i;
 	t_stack	*first;
+	t_stack	*newnode;
 
 	i = 0;
 	if (argv[i])
 		first = new_node(ft_atoi(argv[i]));
 	else
 	 	return (NULL);
+	if (!first)
+		return (NULL);
 	while (argv[i])
 	{
-		add_to_back(&first, new_node(ft_atoi(argv[i])));
+		if (test_dups(&first))
+			return (NULL);
+		newnode = new_node(ft_atoi(argv[i]));
+		if (!newnode)
+		{
+			free_all(&first);
+			return (NULL);
+		}
+		add_to_back(&first, newnode);
 		i++;
 	}
 	return (first);
@@ -80,5 +90,7 @@ int	main(int argc, char **argv)
 	t_stack	*head;
 
 	head = new_stack(argv);
+	if (!head)
+		action("Error\n");
 	
 }
