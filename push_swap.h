@@ -6,7 +6,7 @@
 /*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:50:16 by matduart          #+#    #+#             */
-/*   Updated: 2026/12/09 16:54:37 by mateus           ###   ########.fr       */
+/*   Updated: 2026/12/10 22:20:13 by mateus           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ double	compute_disorder(t_stack **stack);
 void	action(char *action);
 int		test_dups(t_stack **stack);
 void	free_all(t_stack **stack);
+int		check_flag(char *arg);
 
 char	*sa(t_stack **a);
 char	*sb(t_stack **b);

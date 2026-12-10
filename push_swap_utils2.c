@@ -6,7 +6,7 @@
 /*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 16:53:43 by mateus            #+#    #+#             */
-/*   Updated: 2026/12/09 17:04:34 by mateus           ###   ########.fr       */
+/*   Updated: 2026/12/10 22:20:35 by mateus           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,4 +29,26 @@ void	free_all(t_stack **stack)
 		free(node);
 		node = next;
 	}
+}
+
+int	check_flag(char *arg)
+{
+	char	*flags[] = {"", "--bench", "--simple", "--medium", "--complex", "--adaptive"};
+	int		i;
+
+	i = 0;
+	while (flags[i])
+	{
+		if (flags[i] == arg)
+			return (i);
+	}
+	if (*arg == '-')
+		arg++;
+	while (arg)
+	{
+		if (!(*arg < '9' && *arg > '0'))
+			return (-1);
+		arg++;
+	}
+	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 18:35:08 by matduart          #+#    #+#             */
-/*   Updated: 2026/12/09 17:06:11 by mateus           ###   ########.fr       */
+/*   Updated: 2026/12/10 22:20:02 by mateus           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,9 +88,23 @@ t_stack *new_stack(char  **argv)
 int	main(int argc, char **argv)
 {
 	t_stack	*head;
+	int		bench;
+	int		flag;
 
+	if (argv[1][0] == '-')
+	{
+		flag = check_flag(argv[1]);
+		argv++;
+	}
+	if (flag == 1)
+	{
+		bench = flag;
+		flag = check_flag(argv[1]);
+		argv++;
+	}
+	if (flag == -1)
+		return (action("Error\n"), 0);	
 	head = new_stack(argv);
 	if (!head)
-		action("Error\n");
-	
+		return (action("Error\n"), 0);	
 }
