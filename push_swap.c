@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
+/*   By: tide-sou <tide-sou@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 18:35:08 by matduart          #+#    #+#             */
-/*   Updated: 2026/12/10 22:20:02 by mateus           ###   ########.fr       */
+/*   Updated: 2026/12/17 22:30:18 by tide-sou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@ long	ft_atoi(char *arg)
 	}
 	return (n);
 }
+
 t_stack *new_node(long content)
 {
 	t_stack	*node;
