@@ -6,7 +6,7 @@
 /*   By: tide-sou <tide-sou@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:50:16 by matduart          #+#    #+#             */
-/*   Updated: 2026/12/17 23:26:42 by tide-sou         ###   ########.fr       */
+/*   Updated: 2026/12/18 04:11:12 by tide-sou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ void	action(char *action);
 int		test_dups(t_stack **stack);
 void	free_all(t_stack **stack);
 int		check_flag(char *arg);
+void	assign_index(t_stack *a);
 
 char	*sa(t_stack **a);
 char	*sb(t_stack **b);

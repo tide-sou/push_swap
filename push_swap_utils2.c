@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_utils2.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
+/*   By: tide-sou <tide-sou@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 16:53:43 by mateus            #+#    #+#             */
-/*   Updated: 2026/12/10 22:20:35 by mateus           ###   ########.fr       */
+/*   Updated: 2026/12/18 03:00:15 by tide-sou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,4 +51,26 @@ int	check_flag(char *arg)
 		arg++;
 	}
 	return (0);
+}
+
+void	assign_index(t_stack *a)
+{
+	t_stack	*cur;
+	t_stack	*other;
+	int		rank;
+
+	cur = a;
+	while (cur)
+	{
+		rank = 0;
+		other = a;
+		while (other)
+		{
+			if (other->content < cur->content)
+				rank++;
+			other = other->next;
+		}
+		cur->index = rank;
+		cur = cur->next;
+	}
 }

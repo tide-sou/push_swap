@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   push_swap_utils.c                                  :+:      :+:    :+:   */
+/*   push_swap_utils1.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
+/*   By: tide-sou <tide-sou@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 18:45:30 by matduart          #+#    #+#             */
-/*   Updated: 2026/12/09 16:42:54 by mateus           ###   ########.fr       */
+/*   Updated: 2026/12/18 05:22:23 by tide-sou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,13 +41,15 @@ void	prevnext_is_null(t_stack *node)
 	prev->next = NULL;
 }
 
-void	action(char *action)
+void	action(char *op)
 {
-	long	i;
+	int	i;
 
 	i = 0;
-	while (action[i])
-		write(1, &action[i], 1);
+	while (op[i])
+		i++;
+	write(1, op, i);
+	write(1, "\n", 1);
 }
 
 int	test_dups(t_stack **stack)
