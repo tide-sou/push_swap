@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tide-sou <tide-sou@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:50:16 by matduart          #+#    #+#             */
-/*   Updated: 2026/12/18 04:11:12 by tide-sou         ###   ########.fr       */
+/*   Updated: 2026/12/18 16:08:58 by mateus           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,8 @@ typedef struct s_stack
 {
 	struct s_stack	*prev;
 	long			content;
+	int				index;
 	struct s_stack	*next;
-	int             index;
 }					t_stack;
 
 typedef struct s_data
@@ -30,6 +30,10 @@ typedef struct s_data
 	t_stack	*b;
 	char	*names[11];
 	int		n_ops[11];
+	int		t_ops;
+	int		bench;
+	int		type;
+	int		used;
 }			t_data;
 
 t_stack	*last_node(t_stack **stack);
