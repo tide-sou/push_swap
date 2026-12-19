@@ -14,39 +14,50 @@
 
 void	free_all(t_stack **stack)
 {
-	t_stack *next;
-	t_stack *node;
+	t_stack	*next;
+	t_stack	*node;
 
-	node = *stack;
-	if (!node->next)
-	{
-		free(node);
+	if (!stack || !*stack)
 		return ;
-	}
+	node = *stack;
 	while (node)
 	{
 		next = node->next;
 		free(node);
 		node = next;
 	}
+	*stack = NULL;
+}
+
+static int	flag_match(char *arg, char *flag)
+{
+	int	i;
+
+	i = 0;
+	while (arg[i] && flag[i] && arg[i] == flag[i])
+		i++;
+	return (!arg[i] && !flag[i]);
 }
 
 int	check_flag(char *arg)
 {
-	char	*flags[] = {"", "--bench", "--simple", "--medium", "--complex", "--adaptive"};
-	int		i;
-
-	i = 0;
-	while (flags[i])
-	{
-		if (flags[i] == arg)
-			return (i);
-	}
+	if (flag_match(arg, "--bench"))
+		return (1);
+	if (flag_match(arg, "--simple"))
+		return (2);
+	if (flag_match(arg, "--medium"))
+		return (3);
+	if (flag_match(arg, "--complex"))
+		return (4);
+	if (flag_match(arg, "--adaptive"))
+		return (5);
 	if (*arg == '-')
 		arg++;
-	while (arg)
+	if (!*arg)
+		return (-1);
+	while (*arg)
 	{
-		if (!(*arg < '9' && *arg > '0'))
+		if (*arg < '0' || *arg > '9')
 			return (-1);
 		arg++;
 	}

@@ -1,12 +1,21 @@
 NAME = push_swap
 CC = cc
 CCFLAGS = -Wall -Werror -Wextra
-AR = ar rcs
 RM = rm -f
 
-SOURCE =
+SOURCE = push_swap.c \
+	stack_build.c \
+	stack_parse_utils.c \
+	complex.c \
+	disorder_calculator.c \
+	ps_push_functions.c \
+	ps_rotate_functions.c \
+	ps_rrotate_functions.c \
+	ps_swap_functions.c \
+	push_swap_utils1.c \
+	push_swap_utils2.c
 
-OBJS: $(SOURCE:.c=.o)
+OBJS = $(SOURCE:.c=.o)
 
 %.o: %.c 
 	$(CC) $(CCFLAGS) -c $< -o $@
@@ -14,7 +23,7 @@ OBJS: $(SOURCE:.c=.o)
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(AR) $(NAME) $(OBJS)
+	$(CC) $(CCFLAGS) $(OBJS) -o $(NAME)
 
 clean:
 	$(RM) $(OBJS)
