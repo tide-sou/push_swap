@@ -6,11 +6,54 @@
 /*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 16:05:56 by mateus            #+#    #+#             */
-/*   Updated: 2026/12/18 17:49:06 by mateus           ###   ########.fr       */
+/*   Updated: 2026/12/19 18:35:18 by mateus           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+static int	set_flag(t_data *data, int flag, int *algorithm_set)
+{
+	if (flag == FLAG_BENCH)
+	{
+		if (data->bench)
+			return (-1);
+		data->bench = 1;
+		return (0);
+	}
+	if (*algorithm_set)
+		return (-1);
+	if (flag == FLAG_SIMPLE)
+		data->algorithm = ALGORITHM_SIMPLE;
+	else if (flag == FLAG_MEDIUM)
+		data->algorithm = ALGORITHM_MEDIUM;
+	else if (flag == FLAG_COMPLEX)
+		data->algorithm = ALGORITHM_COMPLEX;
+	else if (flag == FLAG_ADAPTIVE)
+		data->algorithm = ALGORITHM_ADAPTIVE;
+	*algorithm_set = 1;
+	return (0);
+}
+
+static int	parse_flags(int argc, char **argv, t_data *data)
+{
+	int	i;
+	int	flag;
+	int	algorithm_set;
+
+	i = 1;
+	algorithm_set = 0;
+	while (i < argc)
+	{
+		flag = check_flag(argv[i]);
+		if (flag == FLAG_NOT_FOUND)
+			break ;
+		if (flag == FLAG_INVALID || set_flag(data, flag, &algorithm_set))
+			return (-1);
+		i++;
+	}
+	return (i);
+}
 
 static void	start_names(t_data *d)
 {
@@ -35,8 +78,7 @@ void	start_data(t_data *d)
 	d->b = NULL;
 	d->bench = 0;
 	d->t_ops = 0;
-	d->type = -1;
-	d->used = ALG_ADAPTIVE;
+	d->algorithm = ALGORITHM_ADAPTIVE;
 	d->disorder = 0;
 	i = 0;
 	while (i < 11)
@@ -50,19 +92,25 @@ void	start_data(t_data *d)
 int	main(int argc, char **argv)
 {
 	t_data	data;
+	int		first_arg;
 
 	if (argc < 2)
 		return (0);
 	start_data(&data);
-	data.a = build_stack(argv + 1);
+	first_arg = parse_flags(argc, argv, &data);
+	if (first_arg < 0 || first_arg == argc)
+	{
+		write(2, "Error\n", 6);
+		return (EXIT_FAILURE);
+	}
+	build_stack(argv + first_arg, &data);
 	if (!data.a)
 	{
 		write(2, "Error\n", 6);
 		return (EXIT_FAILURE);
 	}
-	data.b = NULL;
-	radix_sort(&data);
-	free_all(&data.a);
-	free_all(&data.b);
+	data.disorder = compute_disorder(&data.a);
+	run_sort(&data);
+	free_all(&data);
 	return (0);
 }

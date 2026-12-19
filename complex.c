@@ -58,13 +58,13 @@ static void	radix_pass(t_data *data, int bit, int size)
 	while (i < size)
 	{
 		if (((data->a->index >> bit) & 1) == 0)
-			action(pb(&data->a, &data->b));
+			action(pb(&data->a, &data->b), data);
 		else
-			action(ra(&data->a));
+			action(ra(&data->a), data);
 		i++;
 	}
 	while (data->b)
-		action(pa(&data->b, &data->a));
+		action(pa(&data->b, &data->a), data);
 }
 
 void	radix_sort(t_data *data)

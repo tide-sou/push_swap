@@ -3,30 +3,40 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_utils2.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tide-sou <tide-sou@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 16:53:43 by mateus            #+#    #+#             */
-/*   Updated: 2026/12/18 03:00:15 by tide-sou         ###   ########.fr       */
+/*   Updated: 2026/12/19 18:57:49 by mateus           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	free_all(t_stack **stack)
+void	free_all(t_data *data)
 {
 	t_stack	*next;
 	t_stack	*node;
 
-	if (!stack || !*stack)
+	if (!data->a)
 		return ;
-	node = *stack;
+	node = data->a;
 	while (node)
 	{
 		next = node->next;
 		free(node);
 		node = next;
 	}
-	*stack = NULL;
+	data->a = NULL;
+	if (!data->b)
+		return ;
+	node = data->b;
+	while (node)
+	{
+		next = node->next;
+		free(node);
+		node = next;
+	}
+	data->b = NULL;
 }
 
 static int	flag_match(char *arg, char *flag)
@@ -42,26 +52,18 @@ static int	flag_match(char *arg, char *flag)
 int	check_flag(char *arg)
 {
 	if (flag_match(arg, "--bench"))
-		return (1);
+		return (FLAG_BENCH);
 	if (flag_match(arg, "--simple"))
-		return (2);
+		return (FLAG_SIMPLE);
 	if (flag_match(arg, "--medium"))
-		return (3);
+		return (FLAG_MEDIUM);
 	if (flag_match(arg, "--complex"))
-		return (4);
+		return (FLAG_COMPLEX);
 	if (flag_match(arg, "--adaptive"))
-		return (5);
-	if (*arg == '-')
-		arg++;
-	if (!*arg)
-		return (-1);
-	while (*arg)
-	{
-		if (*arg < '0' || *arg > '9')
-			return (-1);
-		arg++;
-	}
-	return (0);
+		return (FLAG_ADAPTIVE);
+	if (arg[0] == '-' && arg[1] == '-')
+		return (FLAG_INVALID);
+	return (FLAG_NOT_FOUND);
 }
 
 void	assign_index(t_stack *a)
@@ -84,4 +86,25 @@ void	assign_index(t_stack *a)
 		cur->index = rank;
 		cur = cur->next;
 	}
+}
+
+void	run_sort(t_data *data)
+{
+	if (data->algorithm == ALGORITHM_SIMPLE)
+		bubble(data);
+	if (data->algorithm == ALGORITHM_MEDIUM)
+		;//bucket_sort();
+	if (data->algorithm == ALGORITHM_COMPLEX)
+		radix_sort(data);
+	if (data->algorithm == ALGORITHM_ADAPTIVE)
+	{
+		if (data->disorder < 0.2)
+			bubble(data);
+		else if (data->disorder >= 0.2 && data->disorder < 0.5)
+			;//bucket_sort()
+		else if (data->disorder >= 0.5)
+			radix_sort(data);
+	}
+	if (data->bench)
+		show_bench(data);
 }

@@ -6,7 +6,9 @@ RM = rm -f
 SOURCE = push_swap.c \
 	stack_build.c \
 	stack_parse_utils.c \
+	simple.c \
 	complex.c \
+	bench.c \
 	disorder_calculator.c \
 	ps_push_functions.c \
 	ps_rotate_functions.c \

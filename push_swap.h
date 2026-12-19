@@ -6,7 +6,7 @@
 /*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:50:16 by matduart          #+#    #+#             */
-/*   Updated: 2026/12/18 17:48:45 by mateus           ###   ########.fr       */
+/*   Updated: 2026/12/19 19:01:04 by mateus           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,18 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-# define ALG_ADAPTIVE 0
-# define ALG_SIMPLE 1
-# define ALG_MEDIUM 2
-# define ALG_COMPLEX 3
+# define ALGORITHM_ADAPTIVE 0
+# define ALGORITHM_SIMPLE 1
+# define ALGORITHM_MEDIUM 2
+# define ALGORITHM_COMPLEX 3
+
+# define FLAG_INVALID -1
+# define FLAG_NOT_FOUND 0
+# define FLAG_BENCH 1
+# define FLAG_SIMPLE 2
+# define FLAG_MEDIUM 3
+# define FLAG_COMPLEX 4
+# define FLAG_ADAPTIVE 5
 
 typedef struct s_stack
 {
@@ -37,35 +45,46 @@ typedef struct s_data
 	int		n_ops[11];
 	int		t_ops;
 	int		bench;
-	int		type;
-	int		used;
+	int		algorithm;
 	double	disorder;
 }			t_data;
 
-t_stack	*last_node(t_stack **stack);
-void	next_is_head(t_stack **to_take);
-void	prevnext_is_null(t_stack *node);
-void	swap(t_stack **stack);
-double	compute_disorder(t_stack **stack);
-void	action(char *action);
-int		test_dups(t_stack **stack);
-void	free_all(t_stack **stack);
-int		check_flag(char *arg);
-void	assign_index(t_stack *a);
-t_stack	*build_stack(char **argv);
 void	radix_sort(t_data *data);
-int		ps_read_number(const char *s, int *i, long *value);
 
-char	*sa(t_stack **a);
-char	*sb(t_stack **b);
-char	*ss(t_stack **a, t_stack **b);
+double	compute_disorder(t_stack **stack);
+
 char	*pa(t_stack **b, t_stack **a);
 char	*pb(t_stack **a, t_stack **b);
-char	*ra(t_stack **a);
-char	*rb(t_stack **b);
-char	*rr(t_stack **a, t_stack **b);
+
 char	*rra(t_stack **a);
 char	*rrb(t_stack **b);
 char	*rrr(t_stack **a, t_stack **b);
 
+char	*ra(t_stack **a);
+char	*rb(t_stack **b);
+char	*rr(t_stack **a, t_stack **b);
+
+void	swap(t_stack **stack);
+char	*sa(t_stack **a);
+char	*sb(t_stack **b);
+char	*ss(t_stack **a, t_stack **b);
+
+t_stack	*last_node(t_stack **stack);
+void	next_is_head(t_stack **to_take);
+void	prevnext_is_null(t_stack *node);
+void	action(char *action, t_data *data);
+int		test_dups(t_stack **stack);
+
+void	free_all(t_data *data);
+int		check_flag(char *arg);
+void	assign_index(t_stack *a);
+void	run_sort(t_data *data);
+
+void	bubble(t_data *data);
+
+void	build_stack(char **argv, t_data *data);
+
+int		ps_read_number(const char *s, int *i, long *value);
+
+void	show_bench(t_data *data);
 #endif

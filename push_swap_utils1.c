@@ -41,10 +41,25 @@ void	prevnext_is_null(t_stack *node)
 	prev->next = NULL;
 }
 
-void	action(char *op)
+void	action(char *op, t_data *data)
 {
 	int	i;
+	int	j;
 
+	i = 0;
+	while (i < 11)
+	{
+		j = 0;
+		while (op[j] && data->names[i][j] && op[j] == data->names[i][j])
+			j++;
+		if (!op[j] && !data->names[i][j])
+		{
+			data->n_ops[i]++;
+			data->t_ops++;
+			break ;
+		}
+		i++;
+	}
 	i = 0;
 	while (op[i])
 		i++;

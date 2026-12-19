@@ -6,7 +6,7 @@
 /*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 23:20:00 by mateus            #+#    #+#             */
-/*   Updated: 2026/12/12 23:45:00 by mateus           ###   ########.fr       */
+/*   Updated: 2026/12/19 18:37:59 by mateus           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,23 +77,19 @@ static int	parse_string(const char *s, t_stack **head, t_stack **last)
 	return (parsed);
 }
 
-t_stack	*build_stack(char **argv)
+void	build_stack(char **argv, t_data *data)
 {
 	t_stack	*head;
 	t_stack	*last;
 	int		i;
 
-	head = NULL;
+	head = data->a;
 	last = NULL;
 	i = 0;
 	while (argv[i])
 	{
 		if (parse_string(argv[i], &head, &last) <= 0)
-		{
-			free_all(&head);
-			return (NULL);
-		}
+			free_all(data);
 		i++;
 	}
-	return (head);
 }
