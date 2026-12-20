@@ -15,7 +15,10 @@ SOURCE = push_swap.c \
 	ps_rrotate_functions.c \
 	ps_swap_functions.c \
 	push_swap_utils1.c \
-	push_swap_utils2.c
+	push_swap_utils2.c \
+	medium.c \
+	bucket_sort_utils.c \
+	bucket_sort_utils2.c
 
 OBJS = $(SOURCE:.c=.o)
 

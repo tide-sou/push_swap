@@ -6,7 +6,7 @@
 /*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 17:53:29 by mateus            #+#    #+#             */
-/*   Updated: 2026/12/19 19:05:30 by mateus           ###   ########.fr       */
+/*   Updated: 2026/12/20 14:58:06 by mateus           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,6 +72,7 @@ void	show_bench(t_data *data)
 {
 	int	i;
 
+	write_text("/////////////[BENCH]/////////////\n\n");
 	write_text("[bench] disorder: ");
 	write_disorder(data->disorder);
 	write_text("\n[bench] algorithm: ");

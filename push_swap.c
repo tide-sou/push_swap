@@ -6,11 +6,12 @@
 /*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 16:05:56 by mateus            #+#    #+#             */
-/*   Updated: 2026/12/19 18:35:18 by mateus           ###   ########.fr       */
+/*   Updated: 2026/12/20 15:05:25 by mateus           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <stdlib.h>
 
 static int	set_flag(t_data *data, int flag, int *algorithm_set)
 {
@@ -93,6 +94,7 @@ int	main(int argc, char **argv)
 {
 	t_data	data;
 	int		first_arg;
+	int		built;
 
 	if (argc < 2)
 		return (0);
@@ -103,8 +105,8 @@ int	main(int argc, char **argv)
 		write(2, "Error\n", 6);
 		return (EXIT_FAILURE);
 	}
-	build_stack(argv + first_arg, &data);
-	if (!data.a)
+	built = build_stack(argv + first_arg, &data);
+	if (!data.a || built == EXIT_FAILURE)
 	{
 		write(2, "Error\n", 6);
 		return (EXIT_FAILURE);
@@ -112,5 +114,5 @@ int	main(int argc, char **argv)
 	data.disorder = compute_disorder(&data.a);
 	run_sort(&data);
 	free_all(&data);
-	return (0);
+	return (EXIT_SUCCESS);
 }
