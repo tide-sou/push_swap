@@ -57,34 +57,39 @@ static void	write_disorder(double disorder)
 
 static void	write_algorithm(t_data *data)
 {
-	if (data->algorithm == ALGORITHM_SIMPLE)
-		write_text("Simple");
-	else if (data->algorithm == ALGORITHM_MEDIUM)
-		write_text("Medium");
-	else if (data->algorithm == ALGORITHM_COMPLEX)
-		write_text("Complex");
-	else
-		write_text("Adaptive");
-	if (data->algorithm == ALGORITHM_ADAPTIVE)
+	int	kind;
+
+	kind = data->algorithm;
+	if (kind == ALGORITHM_ADAPTIVE)
 	{
-		write_text("  /  ");
+		write_text("Adaptive / ");
+		kind = ALGORITHM_COMPLEX;
+		if (data->disorder < 0.5)
+			kind = ALGORITHM_MEDIUM;
 		if (data->disorder < 0.2)
-			write_text("O(n2)");
-		else if (data->disorder < 0.5)
-			write_text("O(n√n)");
-		else
-			write_text("O(n log n)");
+			kind = ALGORITHM_SIMPLE;
 	}
+	else if (kind == ALGORITHM_SIMPLE)
+		write_text("Simple / ");
+	else if (kind == ALGORITHM_MEDIUM)
+		write_text("Medium / ");
+	else
+		write_text("Complex / ");
+	if (kind == ALGORITHM_SIMPLE)
+		write_text("O(n²)");
+	else if (kind == ALGORITHM_MEDIUM)
+		write_text("O(n√n)");
+	else
+		write_text("O(n log n)");
 }
 
 void	show_bench(t_data *data)
 {
 	int	i;
 
-	write_text("/////////////[BENCH]/////////////\n\n");
 	write_text("[bench] disorder: ");
 	write_disorder(data->disorder);
-	write_text("\n[bench] algorithm: ");
+	write_text("\n[bench] strategy: ");
 	write_algorithm(data);
 	write_text("\n[bench] total_ops: ");
 	write_number(data->t_ops);
@@ -92,11 +97,15 @@ void	show_bench(t_data *data)
 	i = 0;
 	while (i < 11)
 	{
-		write_text("[bench] ");
+		if (i == 0 || i == 5)
+			write_text("[bench] ");
 		write_text(data->names[i]);
 		write_text(": ");
 		write_number(data->n_ops[i]);
-		write_text("\n");
+		if (i == 4 || i == 10)
+			write_text("\n");
+		else
+			write_text(" ");
 		i++;
 	}
 }

@@ -17,8 +17,6 @@ void	free_all(t_data *data)
 	t_stack	*next;
 	t_stack	*node;
 
-	if (!data->a)
-		return ;
 	node = data->a;
 	while (node)
 	{
@@ -27,8 +25,6 @@ void	free_all(t_data *data)
 		node = next;
 	}
 	data->a = NULL;
-	if (!data->b)
-		return ;
 	node = data->b;
 	while (node)
 	{
@@ -90,8 +86,14 @@ void	assign_index(t_stack *a)
 
 void	run_sort(t_data *data)
 {
+	if (data->disorder == 0)
+	{
+		if (data->bench)
+			show_bench(data);
+		return ;
+	}
 	if (data->algorithm == ALGORITHM_SIMPLE)
-		bubble(data);
+		selection_sort(data);
 	if (data->algorithm == ALGORITHM_MEDIUM)
 		bucket_sort(data);
 	if (data->algorithm == ALGORITHM_COMPLEX)
@@ -99,7 +101,7 @@ void	run_sort(t_data *data)
 	if (data->algorithm == ALGORITHM_ADAPTIVE)
 	{
 		if (data->disorder < 0.2)
-			bubble(data);
+			selection_sort(data);
 		else if (data->disorder >= 0.2 && data->disorder < 0.5)
 			bucket_sort(data);
 		else if (data->disorder >= 0.5)

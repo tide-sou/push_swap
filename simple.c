@@ -12,57 +12,49 @@
 
 #include "push_swap.h"
 
-static int	stack_size(t_stack *stack)
+static int	is_sorted(t_stack *node)
 {
-	int	size;
-
-	size = 0;
-	while (stack)
+	while (node && node->next)
 	{
-		size++;
-		stack = stack->next;
+		if (node->content > node->next->content)
+			return (0);
+		node = node->next;
 	}
-	return (size);
+	return (1);
 }
 
-static int	out_of_order(t_stack *node)
+static int	min_position(t_stack *node)
 {
-	return (node && node->next && node->content > node->next->content);
+	int		pos;
+	int		best;
+	long	min;
+
+	pos = 0;
+	best = 0;
+	min = node->content;
+	while (node)
+	{
+		if (node->content < min)
+		{
+			min = node->content;
+			best = pos;
+		}
+		pos++;
+		node = node->next;
+	}
+	return (best);
 }
 
-static void	bubble_pass(t_data *data, int comparisons)
+void	selection_sort(t_data *data)
 {
-	while (comparisons > 0)
-	{
-		if (out_of_order(data->a))
-			action(sa(&data->a), data);
-		action(ra(&data->a), data);
-		comparisons--;
-	}
-}
+	int	pos;
 
-static void	restore_rotation(t_data *data, int rotations)
-{
-	while (rotations > 0)
+	while (!is_sorted(data->a))
 	{
-		action(rra(&data->a), data);
-		rotations--;
+		pos = min_position(data->a);
+		rotate_a(data, shortest_way(pos, size_of_stack(data)));
+		action(pb(&data->a, &data->b), data);
 	}
-}
-
-void	bubble(t_data *data)
-{
-	int		size;
-	int		pass;
-	int		comparisons;
-
-	size = stack_size(data->a);
-	pass = 0;
-	while (pass < size - 1)
-	{
-		comparisons = size - pass - 1;
-		bubble_pass(data, comparisons);
-		restore_rotation(data, comparisons);
-		pass++;
-	}
+	while (data->b)
+		action(pa(&data->b, &data->a), data);
 }

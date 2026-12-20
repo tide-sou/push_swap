@@ -41,18 +41,15 @@ void	prevnext_is_null(t_stack *node)
 	prev->next = NULL;
 }
 
-static void	print_op(char *op, t_data *data)
+static void	print_op(char *op)
 {
 	int	length;
 
 	length = 0;
 	while (op[length])
 		length++;
-	if (!data->bench)
-	{
-		write(1, op, length);
-		write(1, "\n", 1);
-	}
+	write(1, op, length);
+	write(1, "\n", 1);
 }
 
 void	action(char *op, t_data *data)
@@ -74,5 +71,5 @@ void	action(char *op, t_data *data)
 		}
 		i++;
 	}
-	print_op(op, data);
+	print_op(op);
 }

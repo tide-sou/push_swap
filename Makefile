@@ -22,13 +22,15 @@ SOURCE = push_swap.c \
 
 OBJS = $(SOURCE:.c=.o)
 
-%.o: %.c 
+%.o: %.c
 	$(CC) $(CCFLAGS) -c $< -o $@
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
 	$(CC) $(CCFLAGS) $(OBJS) -o $(NAME)
+
+$(OBJS): push_swap.h
 
 clean:
 	$(RM) $(OBJS)

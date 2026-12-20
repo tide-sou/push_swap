@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
+/*   By: tide-sou <tide-sou@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:50:16 by matduart          #+#    #+#             */
-/*   Updated: 2026/12/20 15:07:07 by mateus           ###   ########.fr       */
+/*   Updated: 2026/12/20 17:55:26 by tide-sou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,7 @@ typedef struct s_data
 }			t_data;
 
 void	radix_sort(t_data *data);
+void	bucket_sort(t_data *data);
 
 double	compute_disorder(t_stack **stack);
 
@@ -73,14 +74,13 @@ t_stack	*last_node(t_stack **stack);
 void	next_is_head(t_stack **to_take);
 void	prevnext_is_null(t_stack *node);
 void	action(char *action, t_data *data);
-int		test_dups(t_stack **stack);
 
 void	free_all(t_data *data);
 int		check_flag(char *arg);
 void	assign_index(t_stack *a);
 void	run_sort(t_data *data);
 
-void	bubble(t_data *data);
+void	selection_sort(t_data *data);
 
 int		build_stack(char **argv, t_data *data);
 
@@ -96,8 +96,6 @@ void	pull_back(t_data *data);
 int		size_of_stackb(t_data *data);
 int		position_of(t_stack *stack, int index);
 void	scatter_buckets(t_data *data, int size);
-int		last_in_range(t_stack *a, int lo, int hi);
 int		first_in_range(t_stack *a, int lo, int hi);
-void	bucket_sort(t_data *data);
 
 #endif
