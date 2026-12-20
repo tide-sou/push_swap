@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tide-sou <tide-sou@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:50:16 by matduart          #+#    #+#             */
-/*   Updated: 2026/12/20 03:26:10 by tide-sou         ###   ########.fr       */
+/*   Updated: 2026/12/20 15:07:07 by mateus           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ void	run_sort(t_data *data);
 
 void	bubble(t_data *data);
 
-void	build_stack(char **argv, t_data *data);
+int		build_stack(char **argv, t_data *data);
 
 int		ps_read_number(const char *s, int *i, long *value);
 

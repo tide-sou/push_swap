@@ -6,11 +6,12 @@
 /*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 23:20:00 by mateus            #+#    #+#             */
-/*   Updated: 2026/12/19 18:37:59 by mateus           ###   ########.fr       */
+/*   Updated: 2026/12/20 15:09:04 by mateus           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <stdlib.h>
 
 static int	is_space(char c)
 {
@@ -77,7 +78,7 @@ static int	parse_string(const char *s, t_stack **head, t_stack **last)
 	return (parsed);
 }
 
-void	build_stack(char **argv, t_data *data)
+int	build_stack(char **argv, t_data *data)
 {
 	t_stack	*head;
 	t_stack	*last;
@@ -89,7 +90,13 @@ void	build_stack(char **argv, t_data *data)
 	while (argv[i])
 	{
 		if (parse_string(argv[i], &head, &last) <= 0)
+		{
+			data->a = head;
 			free_all(data);
+			return (EXIT_FAILURE);
+		}
 		i++;
 	}
+	data->a = head;
+	return (EXIT_SUCCESS);
 }

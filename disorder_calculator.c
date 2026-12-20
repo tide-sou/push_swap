@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   disorder_calculator.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: matduart <matduart@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 17:18:38 by matduart          #+#    #+#             */
-/*   Updated: 2026/12/02 15:15:42 by matduart         ###   ########.fr       */
+/*   Updated: 2026/12/20 14:54:20 by mateus           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ double	compute_disorder(t_stack **stack)
 
 	head = *stack;
 	if (head->next == NULL)
-		return (1);
+		return (0);
 	mistakes = 0;
 	total_pairs = 0;
 	while (head->next != NULL)
