@@ -100,7 +100,6 @@ s = ⌈n/k⌉ = Θ(√n) consecutive ranks.
    ≤ n(s + 1) = **O(n√n)**.
 
 Total: **O(n√n)**. Space: O(1) besides the stacks (the rank is stored in each node).
-TODO(authors): explain why k = 2·⌊√n⌋/5 was chosen (the bound above holds for any k = Θ(√n); the constant is a tuning choice).
 
 ### Complex — LSD radix sort (O(n log n))
 Values are replaced by their rank, so they form a permutation of 0..n-1 and
