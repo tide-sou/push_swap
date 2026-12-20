@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_utils2.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
+/*   By: tide-sou <tide-sou@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 16:53:43 by mateus            #+#    #+#             */
-/*   Updated: 2026/12/19 18:57:49 by mateus           ###   ########.fr       */
+/*   Updated: 2026/12/20 03:26:54 by tide-sou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,7 +93,7 @@ void	run_sort(t_data *data)
 	if (data->algorithm == ALGORITHM_SIMPLE)
 		bubble(data);
 	if (data->algorithm == ALGORITHM_MEDIUM)
-		;//bucket_sort();
+		bucket_sort(data);
 	if (data->algorithm == ALGORITHM_COMPLEX)
 		radix_sort(data);
 	if (data->algorithm == ALGORITHM_ADAPTIVE)
@@ -101,7 +101,7 @@ void	run_sort(t_data *data)
 		if (data->disorder < 0.2)
 			bubble(data);
 		else if (data->disorder >= 0.2 && data->disorder < 0.5)
-			;//bucket_sort()
+			bucket_sort(data);
 		else if (data->disorder >= 0.5)
 			radix_sort(data);
 	}

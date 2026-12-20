@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
+/*   By: tide-sou <tide-sou@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:50:16 by matduart          #+#    #+#             */
-/*   Updated: 2026/12/19 19:01:04 by mateus           ###   ########.fr       */
+/*   Updated: 2026/12/20 03:26:10 by tide-sou         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,4 +87,17 @@ void	build_stack(char **argv, t_data *data);
 int		ps_read_number(const char *s, int *i, long *value);
 
 void	show_bench(t_data *data);
+
+void	rotate_a(t_data *data, int steps);
+void	rotate_b(t_data *data, int steps);
+int		size_of_stack(t_data *data);
+int		shortest_way(int pos, int size);
+void	pull_back(t_data *data);
+int		size_of_stackb(t_data *data);
+int		position_of(t_stack *stack, int index);
+void	scatter_buckets(t_data *data, int size);
+int		last_in_range(t_stack *a, int lo, int hi);
+int		first_in_range(t_stack *a, int lo, int hi);
+void	bucket_sort(t_data *data);
+
 #endif
