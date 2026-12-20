@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_utils1.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tide-sou <tide-sou@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: mateus <mateus@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 18:45:30 by matduart          #+#    #+#             */
-/*   Updated: 2026/12/18 05:22:23 by tide-sou         ###   ########.fr       */
+/*   Updated: 2026/12/20 15:50:33 by mateus           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,20 @@ void	prevnext_is_null(t_stack *node)
 	prev->next = NULL;
 }
 
+static void	print_op(char *op, t_data *data)
+{
+	int	length;
+
+	length = 0;
+	while (op[length])
+		length++;
+	if (!data->bench)
+	{
+		write(1, op, length);
+		write(1, "\n", 1);
+	}
+}
+
 void	action(char *op, t_data *data)
 {
 	int	i;
@@ -60,31 +74,5 @@ void	action(char *op, t_data *data)
 		}
 		i++;
 	}
-	i = 0;
-	while (op[i])
-		i++;
-	write(1, op, i);
-	write(1, "\n", 1);
-}
-
-int	test_dups(t_stack **stack)
-{
-	t_stack	*head;
-	t_stack	*next;
-
-	head = *stack;
-	if (head->next == NULL)
-		return (0);
-	while (head->next != NULL)
-	{
-		next = head->next;
-		while (next != NULL)
-		{
-			if (head->content == next->content)
-				return (1);
-			next = next->next;
-		}
-		head = head->next;
-	}
-	return (0);
+	print_op(op, data);
 }
